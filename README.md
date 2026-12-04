@@ -32,7 +32,7 @@ Run `sudo nginx -t` then `sudo systemctl reload nginx` only if validation passes
 ## Verify public discovery
 
 ```sh
-SITE=https://www.isambane.co.za # replace for your deployment
+SITE=https://frappe.example.com # replace for your deployment
 for path in /.well-known/oauth-authorization-server /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/api/v2/mcp; do
   curl -fsS "$SITE$path" | python3 -m json.tool
 done
@@ -43,7 +43,7 @@ Expect JSON metadata, correct HTTPS issuer, S256 PKCE, registration and token en
 
 ## Install in ChatGPT
 
-In Plugins select Add > Upload Plugin Archive. Upload the ZIP containing plugin.json, mcp.json, assets and skills. Authenticate through Frappe using a restricted test account, never enter credentials into chat. Dynamic client registration is requested with scope `mcp`; actual consent and token exchange remain to be tested. Verify OAuth Client and token configuration in Frappe without copying secrets. Do not share the plugin before validating host action controls.
+Manual Upload Plugin Archive produced a personal, desktop-only installation in the pilot. Do not use it for workspace deployment. Use the Plugin Creator cloud/workspace creation flow with the existing remote MCP server. Confirm WORKSPACE ownership and browser availability independently before sharing. Authenticate through Frappe using a restricted test account, never enter credentials into chat. Dynamic client registration is requested with scope `mcp`; actual consent and token exchange remain to be tested. Verify OAuth Client and token configuration in Frappe without copying secrets. Do not share the plugin before validating host action controls.
 
 ## Required action policy
 
@@ -76,4 +76,4 @@ Disconnect the plugin and revoke its OAuth grants/client where appropriate. Remo
 - https://agent-plugins.org/schemas/1.0.0/plugin.schema.json
 - https://agent-plugins.org/schemas/1.0.0/mcp.schema.json
 
-Repository target: buff0k/frappe-mcp-readonly (private pilot). No public release or licence grant has been made.
+Repository target: buff0k/frappe-mcp-readonly (public source, private deployment). No public release or licence grant has been made.
