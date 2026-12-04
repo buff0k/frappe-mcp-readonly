@@ -1,4 +1,4 @@
-# Frappe Read-Only MCP — v0.1.0 pilot
+# Frappe Read-Only MCP — v0.2.0 pilot
 
 A ChatGPT plugin connecting directly to native Frappe MCP over HTTPS using individual OAuth. No Bench app, custom server script, Frappe core patch, Flow model provider or middleware is needed for the proposed direct connection. Target: Frappe v16.62.2. Discovery infrastructure verified on the target site; authenticated interoperability and action enforcement are NOT yet verified.
 
@@ -8,7 +8,7 @@ A ChatGPT plugin connecting directly to native Frappe MCP over HTTPS using indiv
 
 ## Frappe setup (site administrator)
 
-1. Use a canonical HTTPS hostname with a valid certificate. Set the site URL consistently. The pilot manifest uses the target site's verified www hostname; change `mcp.json` to your own site before packaging. Keep deployment-specific manifests private.
+1. Use a canonical HTTPS hostname with a valid certificate. Set the site URL consistently. The source manifest uses a nonoperational example hostname. Supply the actual canonical hostname at build time or use the experimental template mode if eligible. Keep deployment-specific archives private.
 2. System Settings > AI Agents: enable MCP; optionally set Server Name and Agent Instructions. Instructions are guidance, not enforcement.
 3. OAuth Settings: enable Show Auth Server Metadata (`show_auth_server_metadata`), Show Protected Resource Metadata (`show_protected_resource_metadata`) and Enable Dynamic Client Registration (`enable_dynamic_client_registration`). Keep authorization consent enabled. Review existing site-wide OAuth policy before enabling DCR; monitor and revoke unused registrations. No credentials belong in this repository.
 4. Role: create an unassigned role named `MCP Access`, with no Desk access or DocType permissions. Add it to System Settings > AI Agents > Additional Allowed MCP Roles (`additional_mcp_roles`). This makes the MCP-specific challenge advertise scope `mcp` in the examined v16.62.2 source. Existing System Users remain eligible; assigning the role to other users expands eligibility. This role is not a read-only permission or an exclusive access gate.
@@ -61,7 +61,16 @@ Enable only `search_doctypes`, `get_doctype_schema`, `search_methods`, `get_meth
 
 ## Build
 
-From the repository root run `python3 build.py`. The archive is written alongside the repository. The script validates package structure and manifest basics, not remote behavior.
+From the repository root, choose one build mode:
+
+```sh
+python3 build.py --hostname frappe.your-company.com
+python3 build.py --template
+```
+
+The first produces a fixed-host private deployment package. The second adds the documented OpenAI `urlTemplates` extension (`https://{hostname}/api/v2/mcp`) and retains a nonoperational example URL in the source. Template activation and hostname substitution require platform eligibility and have not been tested; do not assume they work in Business workspaces. Neither mode establishes browser compatibility or workspace ownership merely by building an archive. Configure the hostname through the supported host UI if eligible; otherwise use the fixed-host build. Each user must complete OAuth independently (DCR, `mcp` scope); do not collect passwords, access tokens or client secrets in plugin settings. Changing hosts requires a fresh authorization against the new issuer. Validate the hostname and issuer before consent. The archive is written alongside the repository; never commit deployment-specific archives or credentials. The script validates package structure and manifest basics, not remote behavior.
+
+The public repository's earlier history may still contain the pilot hostname; removal from the current tree does not erase history.
 
 ## Removal
 
@@ -76,4 +85,4 @@ Disconnect the plugin and revoke its OAuth grants/client where appropriate. Remo
 - https://agent-plugins.org/schemas/1.0.0/plugin.schema.json
 - https://agent-plugins.org/schemas/1.0.0/mcp.schema.json
 
-Repository target: buff0k/frappe-mcp-readonly (public source, private deployment). No public release or licence grant has been made.
+Repository target: buff0k/frappe-mcp-readonly (public source, private deployment). No plugin directory release or licence grant has been made.
