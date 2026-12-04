@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "frappe-mcp-readonly",
+  "version": "0.1.0",
+  "description": "Native Frappe MCP discovery and retrieval pilot; read-only action controls must be verified before production use.",
+  "author": {"name": "buff0k"},
+  "extensions": {"com.openai": {"interface": {"displayName": "Frappe Read-Only MCP", "shortDescription": "Frappe data discovery", "longDescription": "Discover Frappe schemas, methods and permitted records using individual OAuth. Pilot only until read-only action controls are verified.", "developerName": "buff0k", "category": "Productivity", "capabilities": ["Interactive"], "defaultPrompt": "Discover the Frappe DocTypes relevant to my question.", "logo": "./assets/icon.png", "composerIcon": "./assets/icon.png"}}}
+}
